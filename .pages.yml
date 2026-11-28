@@ -1,0 +1,32 @@
+# Configuração do painel Pages CMS (app.pagescms.org)
+media:
+  input: assets/img
+  output: /assets/img
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, layout]
+    fields:
+      - name: layout
+        label: Formato
+        type: select
+        required: true
+        default: texto
+        options:
+          values:
+            - { value: texto, label: Texto }
+            - { value: foto, label: Foto }
+            - { value: video, label: Vídeo }
+      - { name: title, label: Título, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - { name: imagem, label: Imagem (formato Foto), type: image }
+      - { name: legenda, label: Legenda da imagem, type: string }
+      - { name: video_id, label: ID do vídeo do YouTube (formato Vídeo), type: string }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: published, label: Publicar (desligue para salvar como rascunho), type: boolean, default: true }
+      - { name: body, label: Texto, type: rich-text }

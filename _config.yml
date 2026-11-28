@@ -1,0 +1,19 @@
+# Configuração geral do blog. Troque os textos entre aspas.
+title: "Nosso blog"
+description: "Um canto da internet para a turma."
+lang: pt-BR
+url: "https://ggyver.github.io"
+baseurl: "/seligaein"   # nome do repositório, com a barra na frente
+permalink: /:year/:month/:day/:title/
+exclude: [README.md, .pages.yml]
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: texto }
+
+# Comentários (Giscus). Preencha em giscus.app; vazio = comentários desligados.
+giscus:
+  repo: "ggyver/seligaein"
+  repo_id: ""
+  category: "Comentários"
+  category_id: ""

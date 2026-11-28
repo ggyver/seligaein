@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<section class="abertura">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+<div class="mural">
+{% for post in site.posts %}
+  <a class="item item-{{ post.layout }}" href="{{ post.url | relative_url }}">
+    {% if post.layout == "foto" and post.imagem %}<img src="{{ post.imagem | relative_url }}" alt="" loading="lazy">{% endif %}
+    {% if post.layout == "video" %}<span class="play" aria-hidden="true"></span>{% endif %}
+    <span class="item-corpo">
+      <span class="formato">{{ post.layout }}</span>
+      <strong class="item-titulo">{{ post.title }}</strong>
+      <span class="data">{{ post.date | date: "%d/%m/%Y" }}</span>
+      {% if post.layout == "texto" %}<span class="resumo">{{ post.excerpt | strip_html | truncate: 140 }}</span>{% endif %}
+    </span>
+  </a>
+{% else %}
+  <p>Ainda não há posts. Publique o primeiro pelo painel de edição.</p>
+{% endfor %}
+</div>
