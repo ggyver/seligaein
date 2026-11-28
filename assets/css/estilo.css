@@ -1,0 +1,57 @@
+:root{
+  --fundo:#EEF0F4; --papel:#FFFFFF; --tinta:#14171F; --suave:#5A6072;
+  --acento:#2B3BE0; --marca:#FFD84D; --linha:#D5D9E2;
+  --titulo:"Bricolage Grotesque",system-ui,sans-serif;
+  --texto:"Literata",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fundo:#12141A;--papel:#1B1E27;--tinta:#E8EAF0;--suave:#9AA0B4;--acento:#8F9BFF;--linha:#2E3240}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:1.0625rem/1.7 var(--texto)}
+a{color:var(--acento)}
+a:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+img{max-width:100%;display:block}
+main,.topo,.rodape{width:min(100% - 2rem,60rem);margin-inline:auto}
+.topo{display:flex;justify-content:space-between;align-items:baseline;padding:1.25rem 0;border-bottom:2px solid var(--tinta)}
+.marca{font:700 1.25rem var(--titulo);color:var(--tinta);text-decoration:none}
+.topo nav a{margin-left:1rem;color:var(--tinta)}
+.rodape{padding:2rem 0;color:var(--suave);font-size:.9rem}
+h1,h2{font-family:var(--titulo);line-height:1.1;letter-spacing:-.01em}
+
+.abertura{padding:3.5rem 0 2rem}
+.abertura h1{font-size:clamp(2.5rem,8vw,4.5rem);margin:0;max-width:14ch}
+.abertura p{color:var(--suave);max-width:36ch;margin:.75rem 0 0}
+
+/* Mural: cada formato de post tem um jeito próprio de aparecer */
+.mural{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.25rem;padding-bottom:2rem}
+.item{display:flex;flex-direction:column;text-decoration:none;color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:.25rem;overflow:hidden}
+.item:hover .item-titulo{text-decoration:underline}
+.item-corpo{display:flex;flex-direction:column;gap:.25rem;padding:1rem}
+.item-titulo{font:700 1.25rem/1.2 var(--titulo)}
+.formato{align-self:flex-start;font:500 .8rem var(--titulo);background:var(--marca);color:#14171F;padding:.05rem .6rem;border-radius:1rem}
+.data{color:var(--suave);font-size:.875rem;margin:0}
+.resumo{color:var(--suave);font-size:.95rem;line-height:1.5}
+.item-foto img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.item-foto{grid-row:span 2}
+.item-texto{border-left:6px solid var(--acento)}
+.item-video{background:#14171F;color:#fff;border-color:#14171F}
+.item-video .data,.item-video .resumo{color:#B8BDCC}
+.play{aspect-ratio:16/9;background:#000;position:relative}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:1.6rem solid #fff;border-block:1rem solid transparent}
+
+/* Post */
+.post{padding:2.5rem 0 3rem;max-width:42rem}
+.post h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 .25rem}
+.post-foto,.post-video{max-width:52rem}
+figure{margin:1.5rem 0}
+figure img{width:100%;border-radius:.25rem}
+figcaption{color:var(--suave);font-size:.9rem;margin-top:.5rem}
+.video{aspect-ratio:16/9;margin:1.5rem 0}
+.video iframe{width:100%;height:100%;border:0;border-radius:.25rem}
+.conteudo{margin-top:1.5rem}
+.conteudo blockquote{margin:1.5rem 0;padding-left:1rem;border-left:4px solid var(--marca)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:2rem 0 0}
+.tags li{border:1px solid var(--linha);border-radius:1rem;padding:0 .75rem;font:500 .85rem var(--titulo)}
+.comentarios{margin-top:3rem;padding-top:1.5rem;border-top:2px solid var(--tinta)}

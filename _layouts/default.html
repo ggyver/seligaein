@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav><a href="{{ '/' | relative_url }}">Início</a> <a href="{{ '/sobre/' | relative_url }}">Sobre</a></nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer class="rodape">{{ site.title }}</footer>
+</body>
+</html>

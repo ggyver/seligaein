@@ -1,0 +1,3 @@
+{% if page.tags and page.tags.size > 0 %}
+<ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+{% endif %}
